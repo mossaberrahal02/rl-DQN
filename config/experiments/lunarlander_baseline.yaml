@@ -1,0 +1,26 @@
+env_id: "LunarLander-v3"
+seed: 42
+experiment_name: "lunarlander_baseline"
+
+hidden_sizes: [256, 256]
+activation: "relu"
+
+buffer_capacity: 50000
+min_buffer_size: 2000
+
+total_episodes: 800
+batch_size: 128
+learning_rate: 0.0005
+gamma: 0.99
+
+epsilon_start: 1.0
+epsilon_end: 0.01
+epsilon_decay_rate: 0.997
+
+target_update_freq: 10
+
+optimizer: "adam"
+loss_fn: "huber"
+gradient_clip: 1.0
+
+save_checkpoint_every: 100

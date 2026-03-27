@@ -1,0 +1,26 @@
+# Learning rate sweep on CartPole-v1
+# Expected: lr=1e-3 is optimal; lr=1e-2 diverges; lr=1e-4 converges slowly
+
+base:
+  env_id: "CartPole-v1"
+  seed: 42
+  experiment_name: "cartpole_lr_sweep"
+  hidden_sizes: [128, 128]
+  activation: "relu"
+  buffer_capacity: 10000
+  min_buffer_size: 1000
+  total_episodes: 500
+  batch_size: 64
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  epsilon_decay_rate: 0.995
+  target_update_freq: 10
+  optimizer: "adam"
+  loss_fn: "mse"
+  gradient_clip: 1.0
+  save_checkpoint_every: 500
+
+sweep:
+  param: "learning_rate"
+  values: [0.0001, 0.0005, 0.001, 0.005, 0.01]

@@ -1,0 +1,26 @@
+# Epsilon decay rate sweep on CartPole-v1
+# Expected: 0.990 = too fast (premature exploitation), 0.999 = too slow, 0.995 = sweet spot
+
+base:
+  env_id: "CartPole-v1"
+  seed: 42
+  experiment_name: "cartpole_epsilon_sweep"
+  hidden_sizes: [128, 128]
+  activation: "relu"
+  buffer_capacity: 10000
+  min_buffer_size: 1000
+  total_episodes: 500
+  batch_size: 64
+  learning_rate: 0.001
+  gamma: 0.99
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  target_update_freq: 10
+  optimizer: "adam"
+  loss_fn: "mse"
+  gradient_clip: 1.0
+  save_checkpoint_every: 500
+
+sweep:
+  param: "epsilon_decay_rate"
+  values: [0.990, 0.995, 0.999]
